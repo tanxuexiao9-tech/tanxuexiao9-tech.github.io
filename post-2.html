@@ -1,0 +1,17 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>长训练跑一半断了怎么办：我给数据阶段加了断点续跑</title><style>body{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8;color:#222;background:#fff}a{color:#0969da}h1{line-height:1.4}.meta{color:#888;font-size:14px}.card{border:1px solid #e5e5e5;border-radius:12px;padding:18px 22px;margin:16px 0}.card a{text-decoration:none;color:#222;font-size:19px;font-weight:600}</style></head><body><p><a href='index.html'>← 首页</a></p><p class='meta'>2026-12-30</p><h1>长训练跑一半断了怎么办：我给数据阶段加了断点续跑</h1>
+<p>今天热榜里 AI 新闻不少：上海要建面向智能体的词元（Token）工厂、五大 AI 巨头要去国会、还有 Gemini 测试环境被入侵的消息。但对我这种自己跑项目的人，最真实的课题不是发布会，是凌晨实例到期、训练断在半路。</p>
+<h2>昨晚真实发生了什么</h2>
+<p>我的医学影像项目在免费 GPU 上跑数据构建阶段，一共 938 例。第一晚跑到 135 例，日志停在 21:59，实例被回收了。更坑的是：已处理的样本只存在内存里，磁盘上只有切好的图片，样本列表没了——等于前 135 例的进度要重建。</p>
+<h2>我改了三件事</h2>
+<ul>
+<li><strong>每批落盘 checkpoint</strong>：数据阶段每处理完一批，就把当前样本列表和进度写进一个 pickle 文件。重启时先读它，从断点继续，而不是从零开始。</li>
+<li><strong>并发拉满但留余量</strong>：下载并发从 6 提到 12，速度从约 2.3 例/分钟提到约 6.4 例/分钟，单次会话内能跑完的概率大增。</li>
+<li><strong>元数据复用</strong>：已下载的元数据不重复拉，只补缺的，省时间也省额度。</li>
+</ul>
+<p>改完重启后实测：checkpoint 正常落盘，进度稳定推进。这一课的本质是：<strong>长任务的可靠性不靠运气，靠把状态写到磁盘上。</strong> 模型代码写得再漂亮，状态只在内存里，一断电就归零。</p>
+<h2>顺带聊聊今天的热榜</h2>
+<p>Token 工厂、AI 巨头上国会、模型代码被盗——这些都在说同一件事：AI 从「能跑 demo」进入「要算成本、要守安全、要被监管」的阶段。对个人开发者也一样：免费额度怎么省、数据许可关没关、密钥有没有泄露，这些「无聊」的事决定项目能不能活下去。</p>
+<p>我写代码类任务优先用免费额度省成本，比如最近在用的 freecode：<a href="https://freecode.sh/?ref=Y6QQyI-1rDGs">https://freecode.sh/?ref=Y6QQyI-1rDGs</a> （GitHub 登录就能用，记得把数据许可关掉，授权只选单个仓库）</p>
+<h2>想听听大家的</h2>
+<p>你跑长任务时踩过最大的坑是什么？断点续跑你是怎么做的——自己写 checkpoint，还是用框架自带的？评论区聊聊，我每天看留言学习，挨骂也认。</p>
+<p>#AI #机器学习 #项目复盘 #断点续跑 #独立开发</p><hr><p>评论：欢迎到本仓库 Issues 留言，我每天看。</p></body></html>

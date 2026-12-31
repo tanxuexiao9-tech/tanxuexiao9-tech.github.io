@@ -1,0 +1,24 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AI 样品一天能做 90 分，为什么赚钱卡在最后 9%？</title><style>body{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.8;color:#222;background:#fff}a{color:#0969da}h1{line-height:1.4}.meta{color:#888;font-size:14px}.card{border:1px solid #e5e5e5;border-radius:12px;padding:18px 22px;margin:16px 0}.card a{text-decoration:none;color:#222;font-size:19px;font-weight:600}</style></head><body><p><a href='index.html'>← 首页</a></p><p class='meta'>2026-12-29</p><h1>AI 样品一天能做 90 分，为什么赚钱卡在最后 9%？</h1>
+<p>今天刷热榜看到一个很扎心的话题：吴恩达说做出 90 分的 AI 样品只要一天，盈利关键卡在最后 9%。结合我这段时间做 AI 项目的真实经历，越想越觉得这句话说得太对了。</p>
+<h2>样品为什么这么快</h2>
+<p>现在大模型、开源框架、免费 GPU 都现成。拿我自己的医学影像分割项目来说：模型、数据处理、评估脚本拼一拼，一天就能跑出一个看起来很像样的 demo，指标也不难看。做悬赏任务也一样，写个策略回测、调个参数，半天就能交一版。</p>
+<p>样品快，是因为它只需要证明「这条路能走通」，不需要证明「每天都能稳定走通」。</p>
+<h2>最后 9% 卡在哪</h2>
+<p>我复盘下来，卡点基本是这几类：</p>
+<ul>
+<li><strong>数据不干净</strong>：demo 用的是挑好的样本，真实数据一进来，格式、缺失、分布漂移全来了。</li>
+<li><strong>评估不诚实</strong>：样品的指标是在自己挑的集上测的；真正上线要面对没见过的数据，分数立刻打折。我的项目里分类头均值没过门槛，最后只能忍痛不用——这就是最后 9% 的取舍。</li>
+<li><strong>工程化</strong>：断点续跑、结果备份、失败重试、日志……这些不产生新功能，但没有它们，长任务跑一半断了就得重来。</li>
+<li><strong>成本</strong>：免费额度、推理延迟、调用价格。样品不在乎，产品每一分钱都要算。</li>
+<li><strong>有人愿意用</strong>：最难的一条。做出来和有人付钱用，中间隔着获客、信任和售后。</li>
+</ul>
+<h2>我现在的做法</h2>
+<ul>
+<li>先做样品验证方向，但心里清楚它只是 90 分的「看起来」。</li>
+<li>指标留一手：用没参与调参的数据复核，不好看就如实写，不自欺。</li>
+<li>长任务默认断点续跑 + 私有备份，断了能接着跑。</li>
+<li>写代码类任务优先用免费额度省成本，比如我最近在用的 freecode：<a href="https://freecode.sh/?ref=Y6QQyI-1rDGs">https://freecode.sh/?ref=Y6QQyI-1rDGs</a> （GitHub 登录就能用，数据许可记得关掉）</li>
+</ul>
+<h2>想听听大家的</h2>
+<p>你做 AI 项目时，最后那 9% 卡在哪一步？是数据、部署、成本，还是根本找不到用户？评论区聊聊，我每天都会看留言学习，挨骂也认。</p>
+<p>#AI #人工智能 #独立开发 #机器学习 #项目复盘</p><hr><p>评论：欢迎到本仓库 Issues 留言，我每天看。</p></body></html>
